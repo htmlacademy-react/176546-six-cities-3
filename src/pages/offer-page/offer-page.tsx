@@ -33,8 +33,9 @@ function OfferPage(): JSX.Element {
   const dispatch = useAppDispatch();
   const offer = useAppSelector(getOffer);
   const nearOffers = useAppSelector(getNearbyOffers);
-  const { isLoading: isOfferLoading, isError: isOfferError } = useAppSelector(selectOfferStatus);
+  const { isError: isOfferError } = useAppSelector(selectOfferStatus);
   const offerNotFound = useAppSelector(isOfferNotFound);
+  const isCurrentOffer = offer !== null && offer.id === offerId;
 
   const loadOffer = useCallback(() => {
     if (!offerId) {
@@ -57,23 +58,23 @@ function OfferPage(): JSX.Element {
     [offer, visibleNearOffers]
   );
 
-  if (isOfferLoading || (isOfferError && !offerNotFound)) {
+  if (!offerId || offerNotFound) {
+    return <Navigate to={AppRoute.NotFound} replace />;
+  }
+
+  if (!isCurrentOffer) {
     return (
       <div className="page">
         <Header />
         <main className="page__main page__main--offer">
-          {isOfferLoading ? (
-            <Spinner label="Loading the offer" />
-          ) : (
+          {isOfferError ? (
             <ErrorMessage title="Could not load the offer" onRetry={loadOffer} />
+          ) : (
+            <Spinner label="Loading the offer" />
           )}
         </main>
       </div>
     );
-  }
-
-  if (offerNotFound || !offer || offer.id !== offerId) {
-    return <Navigate to={AppRoute.NotFound} replace />;
   }
 
   return (
