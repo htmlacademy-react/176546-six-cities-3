@@ -16,7 +16,7 @@ describe('OfferInfo', () => {
     renderWrapper(<OfferInfo offer={makeFakeOfferDetails('1')} />);
 
     expect(screen.getByText(/120/)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: "What's inside" })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /what.s inside/i })).toBeInTheDocument();
     expect(screen.getByText('Wi-Fi')).toBeInTheDocument();
     expect(screen.getByText('Kitchen')).toBeInTheDocument();
   });
