@@ -1,7 +1,5 @@
 import '@testing-library/jest-dom/vitest';
 
-// jsdom подменяет AbortController своим, а Request берётся из undici (Node)
-// и требует сигнал своего класса. Для тестов сигнал не нужен — срезаем его.
 if (typeof globalThis.Request !== 'undefined') {
   const NativeRequest = globalThis.Request;
 
